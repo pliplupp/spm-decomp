@@ -408,7 +408,7 @@ void nandUpdateSave(s32 saveId)
     temp = (guideGetWork()->flag0 & GUIDE_FLAG0_DISABLE);
     evtSetValue(NULL, GSWF(403), temp == 0);
 
-    evtSetValue(NULL, GSWF(404), (mp->dispFlags & MARIO_DISP_FLAG_0x800000) != 0);
+    evtSetValue(NULL, GSWF(404), (mp->dispFlags & MARIO_DISP_FLAG_FLORO_SPROUT) != 0);
     evtSetValue(NULL, GSW(23), mp->character);
 
     gp->flags &= ~SPMARIO_FLAG_1;

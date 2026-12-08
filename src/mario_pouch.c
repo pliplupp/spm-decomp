@@ -289,12 +289,12 @@ void pouchMain()
                             spsndSFXOn("SFX_SYS_3D_GAGE_ALARM3");
                     }
                     work.flipTimer -= 1;
-                    hudTurnOffFlipTimeBox(work.flipTimer);
+                    hudDepleteFlipTimeCell(work.flipTimer);
                     if (work.flipTimer == 0)
                     {
                         marioTakeDamage(NULL, 0x20000, 1);
                         work.flipTimer = 10;
-                        func_8019af88();
+                        hudRestoreFlipTimeCells();
                     }
                 }
             }

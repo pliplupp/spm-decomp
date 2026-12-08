@@ -42,7 +42,7 @@ typedef struct
 /* 0x08 */ void * arc;
 /* 0x0C */ void * heap;
 /* 0x10 */ u32 heapSize;
-/* 0x14 */ void * heapHandle;
+/* 0x14 */ MEMHeapHandle heapHandle;
 /* 0x18 */ MEMAllocator allocator;
 #ifdef __cplusplus
 /* 0x28 */ nw4r::lyt::ArcResourceAccessor * arcResAccessor;
