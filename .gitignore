@@ -39,3 +39,5 @@ compile_commands.json
 venv
 */.DS_Store
 objdiff-macos-arm64
+.vscode/c_cpp_properties.json
+.vscode/launch.json
