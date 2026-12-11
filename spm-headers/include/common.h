@@ -3,6 +3,15 @@
 // Unknown function declaration
 #define UNKNOWN_FUNCTION(name) void name(void);
 
+// Define flag enum type for bitflags
+#if defined(__clang__)
+    #define FLAG_ENUM [[clang::flag_enum]]
+#elif defined(__GNUC__)
+    #define FLAG_ENUM [[gnu::flag_enum]]
+#else
+    #define FLAG_ENUM
+#endif
+
 // Intellisense doesn't like asm compiler extensions
 #if (defined __INTELLISENSE__) || (defined __CLANGD__) 
     #define asm
@@ -86,11 +95,11 @@
 
 // For GCC these have to be defined in the linker script
 #if (defined __MWERKS__) && !(defined M2C) && !(defined __INTELLISENSE__)
-    #define FIXED_ADDR(type, name, addr) \
-        type name : addr
+    #define FIXED_ADDR(name, addr) \
+        name : addr
 #else
-    #define FIXED_ADDR(type, name, addr) \
-        extern type name
+    #define FIXED_ADDR(name, addr) \
+        name
 #endif
 
 #if !(defined __INTELLISENSE__) && !(defined M2C)

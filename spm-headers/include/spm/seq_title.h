@@ -15,6 +15,7 @@ CPP_WRAPPER(spm::seq_title)
 
 USING(spm::seqdrv::SeqWork)
 USING(wii::mem::MEMAllocator)
+USING(wii::mem::MEMHeapHandle)
 
 /*
     seqWork stage values
