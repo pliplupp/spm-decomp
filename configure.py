@@ -430,7 +430,7 @@ config.libs = [
         Object(NonStarted, "hud.c"),
         Object(NonStarted, "treasuremap.c"),
         Object(NonStarted, "sptexture.c"),
-        Object(NonMatching, "system.c"),
+        Object(Matching, "system.c"),
         Object(Matching, "dvdmgr.c"),
         Object(Matching, "debug.c"),
         Object(Matching, "filemgr.c"),
