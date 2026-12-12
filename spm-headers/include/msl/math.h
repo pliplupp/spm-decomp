@@ -11,7 +11,10 @@ typedef double double_t;
 #define PIx2 (PI * 2.0f)
 
 double cos(double x);
-#define cosf(x) ((f32)cos(x))
+//#define cosf(x) ((f32)cos(x))
+inline float cosf(float x) {
+        return (float)cos(x);
+}
 
 double sin(double x);
 #define sinf(x) ((f32)sin(x))
