@@ -76,7 +76,7 @@ void hudUnhideAlt();
 void hudHide();
 void func_80199b0c();
 void func_80199b5c();
-void hudUnhide();
+ void hudUnhide();
 void hudUnblockDisp();
 void hudBlockDisp();
 void func_80199c88();
