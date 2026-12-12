@@ -427,7 +427,7 @@ config.libs = [
         Object(NonStarted, "nameent.c"),
         Object(NonStarted, "pausewin.c"),
         Object(NonStarted, "charpixlitemwin.c"),
-        Object(NonStarted, "hud.c"),
+        Object(NonMatching, "hud.c"),
         Object(NonStarted, "treasuremap.c"),
         Object(NonStarted, "sptexture.c"),
         Object(NonMatching, "system.c"),

@@ -220,14 +220,30 @@ extern "C" {
             }
     }
     
-    // also inlined 
+    void hudGetPos(f32 * x, f32 * y) {
+        *x = lbl_805ae100->basePos.x;
+        *y = lbl_805ae100->basePos.y;
+    }
+
+    void hudUnhideAlt() {
+        lbl_805ae100->flags &= ~0xa00;
+        lbl_805ae100->flags &= ~0xA000;
+        lbl_805ae100->flags |= 0x5000;
+    }
+
+    void hudHide() {
+        lbl_805ae100->flags &= ~0x500;
+        lbl_805ae100->flags &= ~0x5000;
+        lbl_805ae100->flags |= 0xA000;
+    }
+
+    // TODO: make the compiler NOT deadstrip this
     inline void hudUnhide() {
         if (lbl_805ae100->flags & 0x1000) {
             lbl_805ae100->flags &= 0xFFFFEFFF;
             lbl_805ae100->flags &= ~0xA00;
             lbl_805ae100->flags |= 0x500;
-        } 
-        else if (lbl_805ae100->flags & 0x100) {
+        } else if (lbl_805ae100->flags & 0x100) {
             lbl_805ae100->flags &= ~0xA00;
             lbl_805ae100->flags |= 0x500;
         }
@@ -235,8 +251,7 @@ extern "C" {
             lbl_805ae100->flags &= 0xFFFFDFFF;
             lbl_805ae100->flags |= 0xA00;
             lbl_805ae100->flags &= ~0x500;
-        } 
-        else if (lbl_805ae100->flags & 0x200) {
+        } else if (lbl_805ae100->flags & 0x200) {
             lbl_805ae100->flags |= 0xA00;
             lbl_805ae100->flags &= ~0x500;
         }
