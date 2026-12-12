@@ -614,6 +614,9 @@ hud.c:
 	extab       start:0x8000C7E0 end:0x8000C820
 	extabindex  start:0x80018ED4 end:0x80018F34
 	.text       start:0x801991F4 end:0x8019BEB4
+	.rodata     start:0x80337460 end:0x80337630
+	.sdata      start:0x805AE0C8 end:0x805AE118
+	.sdata2     start:0x805B30C0 end:0x805B3C38
 
 treasuremap.c:
 	extab       start:0x8000C820 end:0x8000C838
