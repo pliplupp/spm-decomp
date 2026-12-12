@@ -138,6 +138,8 @@ void qqsort(char * list, size_t nel, size_t size, s32 (*compare)( void*,  void*)
 
 #define SYSTEM_RAND_MAX 0x7fff
 
+#define SYSTEM_RAND_MAX 0x7fff
+
 /*
     Gets a random number 0 <= x <= SYSTEM_RAND_MAX
 */
