@@ -719,7 +719,7 @@ static u32 _rand_advance()
 
 static f32 _frand()
 {
-    return irand(RAND_MAX) / (f32) RAND_MAX;
+    return irand(SYSTEM_RAND_MAX) / (f32) SYSTEM_RAND_MAX;
 }
 
 static s32 _rand(s32 max) // always inlined
@@ -743,7 +743,7 @@ static s32 _rand(s32 max) // always inlined
 
 s32 rand()
 {
-    return irand(RAND_MAX);
+    return irand(SYSTEM_RAND_MAX);
 }
 
 s32 irand(s32 max)

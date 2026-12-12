@@ -6,7 +6,7 @@
 [subrepo]
 	remote = https://github.com/SeekyCt/spm-headers.git
 	branch = master
-	commit = 7e72eb9506208c04f542dc508941d67a69b1ce1e
-	parent = 94f964ee7f5e95467a0c651d5e57a6533db41364
+	commit = 362e1352de5d31dc8519f8d95b2565a97390754a
+	parent = 7e3f859de45c616b88a88498e216369a2896c01d
 	method = rebase
 	cmdver = 0.4.9
