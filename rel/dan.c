@@ -711,7 +711,7 @@ s32 evt_dan_handle_key_failsafe(EvtEntry * entry, bool isFirstCall)
     // Check whether the key exists anywhere
     if (!danCheckEnemyInMapBbox() && !danCheckKeyInMapBbox() &&
         !pouchCheckHaveItem(ITEM_ID_KEY_DAN_KEY) && !pouchCheckHaveItem(ITEM_ID_KEY_URA_DAN_KEY) &&
-        !itemCheckForId(ITEM_ID_KEY_DAN_KEY) && !itemCheckForId(ITEM_ID_KEY_URA_DAN_KEY))
+        !itemCheckForType(ITEM_ID_KEY_DAN_KEY) && !itemCheckForType(ITEM_ID_KEY_URA_DAN_KEY))
     {
         // Spawn the key at the lock if not
         MobjEntry * lock = mobjNameToPtr("lock_00");
