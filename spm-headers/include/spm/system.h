@@ -88,6 +88,9 @@ const char * getSpmarioDVDRoot();
 */
 const char * getMapdataDvdRoot();
 
+STRIPPED(const char * stringpool_force_1())
+
+
 /*
     Assertion failure handlers
 */
@@ -130,7 +133,7 @@ void sincosf(f32 x, f32 * sinx, f32 * cosx);
 */
 void movePos(f32 distance, f32 angle, f32 * x, f32 * z);
 
-asm void fsort(char ** table, size_t size);
+void fsort(void ** table, size_t size);
 void qqsort(char * list, size_t nel, size_t size, s32 (*compare)( void*,  void*));
 
 /*
@@ -185,5 +188,7 @@ s32 sysMsec2Frame(s32 msec);
     Mode can also be an IntplUserFunc pointer
 */
 f32 intplGetValue(s32 mode, f32 min, f32 max, s32 progress, s32 progressMax);
+
+STRIPPED(char * stringpool_force_2())
 
 CPP_WRAPPER_END()
