@@ -58,7 +58,7 @@ typedef struct
 /* 0x174 */ bool flipMeterForceDisp;
 /* 0x175 */ u8 pad_0x175[3];
 /* 0x178 */ s32 countdownTimer;
-/* 0x17C */ void *(*countdownCallback)();
+/* 0x17C */ CountdownDoneCb *countdownCallback;
 /* 0x180 */ s64 countdownDecrementTime;
 /* 0x188 */ f32 arcadeTokenYOffset;
 /* 0x18C */ s32 coinRegisterSfxId;
@@ -79,7 +79,6 @@ void func_80199b5c();
  void hudUnhide();
 void hudUnblockDisp();
 void hudBlockDisp();
-void func_80199c88();
 void func_80199c9c();
 void func_80199cb0();
 void hudStartCountdown(u32 length, CountdownDoneCb * cb);
