@@ -1,8 +1,10 @@
 /*
-    WARNING: Not fully decompiled
-    This file IS linked into the final dol, but two functions here are fakematched with asm
-    TODO: match fsort and qqsort
-    (these functions have been added here as ASM temporarily. apparently NWPlayer had a pretty bad time trying to match their counterparts in TTYD - pliplupp)
+    WARNING: Not fully complete
+    This file IS linked into the final dol, but two functions here are quite messy and should probably be considered "stopgaps".
+    TODO: Clean up fsort() and qqsort().
+
+    (Apparently NWPlayer is working on a new decomp of the japanese TTYD demo, and it will have cleaner versions of those functions.)
+    (Maybe we could take inspiration from those once they're done? -pliplupp)
 */
 
 #include <common.h>
