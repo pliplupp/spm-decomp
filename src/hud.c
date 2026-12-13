@@ -30,7 +30,7 @@ extern "C" {
         lbl_805ae100->offScreenPos.x = 1.0f;
         lbl_805ae100->offScreenPos.y = 2.0f;
 
-        func_80199c88();
+        hudBlockDisp();
         
         lbl_805ae100->tabAlphaScl = 1.0f;
         lbl_805ae100->tabDestAlphaScl = 1.0f;
@@ -48,7 +48,7 @@ extern "C" {
     // NON_MATCHING hudReInit
     // regswap between r30 and r31
     void hudReInit(void) {  
-        func_80199c88();
+        hudBlockDisp();
         
         hudUnhide();
         
@@ -58,7 +58,7 @@ extern "C" {
         hudLoadStats();
         
         lbl_805ae100->flipMeterForceDisp = false;
-        lbl_805ae100->flipMeterBoxScl = 0f;
+        lbl_805ae100->flipMeterBoxScl = 0.0f;
         memset((lbl_805ae100->flipTimeCells), 0, sizeof(lbl_805ae100->flipTimeCells));
         lbl_805ae100->hpChgBlinkTime = 0;
         lbl_805ae100->coinChgBlinkTime = 0;
@@ -121,9 +121,9 @@ extern "C" {
         if (hudWp->flags & 0x400 || hudWp->flags & 0x800 || hudWp->flags & 0x4000 || hudWp->flags & 0x8000) {
             hudWp->lastHudMoveScl = hudWp->hudMoveScl;
             if (hudWp->flags & 0x4400) {
-                var_f0 = 1f;
+                var_f0 = 1.0f;
             } else {
-                var_f0 = 0f;
+                var_f0 = 0.0f;
             }
             hudWp->hudMoveDestScl = var_f0;
             hudWp->hudMoveProgress = 0f;
@@ -136,7 +136,7 @@ extern "C" {
                 }
                 var_f0 = var_r3_2 / hudWp->hudMoveSpeed;
             } else {
-                var_f0 = 28f / hudWp->hudMoveSpeed;
+                var_f0 = 28.0f / hudWp->hudMoveSpeed;
             }
             hudWp->hudMoveProgressTarget = var_f0;
             hudWp->flags &= 0xFFFFFBFF;
@@ -172,7 +172,7 @@ extern "C" {
         hudUpdateStats();
         
         if (!(hudWp->flags & 1)) {
-            dispEntry(0xB, 4, 700f, &hudDisp, 0);
+            dispEntry(0xB, 4, 700.0f, &hudDisp, 0);
         }
         
         // this is, well... the 3d countdown stuff
@@ -237,6 +237,20 @@ extern "C" {
         lbl_805ae100->flags |= 0xA000;
     }
 
+    void func_80199b0c(void) {
+        lbl_805ae100->flags &= ~0xA00;
+        lbl_805ae100->flags &= 0xFFFF5FFF;
+        lbl_805ae100->flags |= 0x5000;
+        lbl_805ae100->flags |= 2;
+    }
+
+    void func_80199b5c(void) {
+        lbl_805ae100->flags &= ~0x500;
+        lbl_805ae100->flags &= ~0x5000;
+        lbl_805ae100->flags |= 0xA000;
+        lbl_805ae100->flags |= 2;
+    }
+
     // TODO: make the compiler NOT deadstrip this
     inline void hudUnhide() {
         if (lbl_805ae100->flags & 0x1000) {
@@ -256,10 +270,29 @@ extern "C" {
             lbl_805ae100->flags &= ~0x500;
         }
     }
-    
+
+    void hudUnblockDisp(void) {
+        lbl_805ae100->flags &= 0xFFFFFFFE;
+    }
+
     // more inlines yay
-    void func_80199c88() {
+    void hudBlockDisp() {
         lbl_805ae100->flags |= 1;
+    }
+
+    void func_80199c9c(void) {
+        lbl_805ae100->flags |= 0x10000;
+    }
+
+    void func_80199cb0() {
+        lbl_805ae100->flags &= 0xFFFEFFFF;
+    }
+
+    void hudStartCountdown(u32 length, CountdownDoneCb * cb) {
+        lbl_805ae100->flags |= 0x40000;
+        lbl_805ae100->countdownTimer = (s32)length;
+        lbl_805ae100->countdownCallback = cb;
+        lbl_805ae100->countdownDecrementTime = 0;
     }
 
     void func_8019be84() {
