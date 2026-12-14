@@ -1,6 +1,7 @@
 #pragma once
 
 #include <common.h>
+#include <spm/dispdrv.h>
 #include <wii/mtx.h>
 
 // TODO: probably called statuswindow
